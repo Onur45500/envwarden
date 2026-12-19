@@ -1,8 +1,17 @@
 {
-  "name": "envwarden",
+  "name": "@onur45500/envwarden",
   "version": "0.1.0",
   "description": "Audit a GitHub org for deployment-environment and secret-placement misconfigurations (unrestricted environments, self-approved deployments, publish tokens outside environments).",
   "license": "MIT",
+  "author": "Onur AKMESE",
+  "homepage": "https://github.com/Onur45500/envwarden#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Onur45500/envwarden.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Onur45500/envwarden/issues"
+  },
   "type": "module",
   "bin": {
     "envwarden": "dist/cli.js"
@@ -14,6 +23,9 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

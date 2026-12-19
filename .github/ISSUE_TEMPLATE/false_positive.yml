@@ -1,0 +1,16 @@
+name: False positive / missed finding
+description: A rule fired when it shouldn't (or didn't when it should)
+labels: [rules]
+body:
+  - type: input
+    attributes:
+      label: Rule id
+      placeholder: EW005
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Details
+      description: The setting or secret name involved (names only, never values).
+    validations:
+      required: true

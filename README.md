@@ -1,5 +1,7 @@
 # envwarden
 
+[![CI](https://github.com/Onur45500/envwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/Onur45500/envwarden/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@onur45500/envwarden)](https://www.npmjs.com/package/@onur45500/envwarden) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Check a GitHub org for the deployment settings that let one compromised account or workflow publish a package: environments any branch can deploy to, deployments people can approve themselves, and publish tokens stored where every workflow can read them.
 
 Static workflow linters such as [zizmor](https://github.com/zizmorcore/zizmor) read your YAML. envwarden reads the **settings** they can't see: environments, their branch rules and reviewers, where each secret lives, tag rulesets and the default token permission. Use both.
@@ -7,7 +9,7 @@ Static workflow linters such as [zizmor](https://github.com/zizmorcore/zizmor) r
 Inspired by the December 2026 Redis CI compromise. Requirements and research: [docs/](docs/requirements.md).
 
 ```
-$ npx envwarden scan acme
+$ npx @onur45500/envwarden scan acme
 envwarden 0.1.0 — acme: 42 repo(s), 17 environment(s)
 
 HIGH   EW001 acme/sdk  env:release
@@ -25,8 +27,14 @@ HIGH   EW005 acme/cli
 Requires Node 20+.
 
 ```bash
-npx envwarden scan <org | user | owner/repo>
+npx @onur45500/envwarden scan <org | user | owner/repo>
+
+# or install the `envwarden` command globally
+npm install -g @onur45500/envwarden
+envwarden scan <org | user | owner/repo>
 ```
+
+The package is scoped because the unscoped `envwarden` name on npm belongs to an unrelated project.
 
 Or from source: `npm ci && npm run build && node dist/cli.js scan <target>`.
 
@@ -111,6 +119,8 @@ npm ci
 npm test        # vitest
 npm run build
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues privately: [SECURITY.md](SECURITY.md).
 
 ## License
 

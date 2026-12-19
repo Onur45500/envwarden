@@ -1,0 +1,19 @@
+name: Bug report
+description: Something is wrong or crashes
+labels: [bug]
+body:
+  - type: input
+    attributes:
+      label: envwarden version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened
+      description: Command you ran and the output. Remove org, repo and secret names you don't want public.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What you expected
