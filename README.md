@@ -6,7 +6,7 @@ Check a GitHub org for the deployment settings that let one compromised account 
 
 Static workflow linters such as [zizmor](https://github.com/zizmorcore/zizmor) read your YAML. envwarden reads the **settings** they can't see: environments, their branch rules and reviewers, where each secret lives, tag rulesets and the default token permission. Use both.
 
-Inspired by the December 2026 Redis CI compromise. Requirements and research: [docs/](docs/requirements.md).
+Inspired by the December 2026 Redis CI compromise.
 
 ```
 $ npx @onur45500/envwarden scan acme
