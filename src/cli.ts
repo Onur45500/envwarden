@@ -18,6 +18,7 @@ program
   .argument("<target>", "org, user, or owner/repo")
   .option("-f, --format <format>", "table | json | sarif", "table")
   .option("-o, --output <file>", "write the report to a file")
+  .option("--sarif <file>", "also write SARIF to this file (in addition to --format)")
   .option("--fix <file>", "write a reviewable gh-api remediation script (nothing is executed)")
   .option("--rules <ids>", "comma-separated rule ids to run, e.g. EW001,EW005")
   .option("--max-repos <n>", "scan at most n repositories", (v) => parseInt(v, 10))
@@ -41,6 +42,7 @@ program
     const text = render(org, findings);
     if (opts.output) writeFileSync(opts.output, text);
     else console.log(text);
+    if (opts.sarif) writeFileSync(opts.sarif, toSarif(org, findings));
     if (opts.fix) {
       writeFileSync(opts.fix, fixScript(org, findings));
       console.error(`Remediation script written to ${opts.fix}. Review it before running.`);
