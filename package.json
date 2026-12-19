@@ -1,0 +1,46 @@
+{
+  "name": "envwarden",
+  "version": "0.1.0",
+  "description": "Audit a GitHub org for deployment-environment and secret-placement misconfigurations (unrestricted environments, self-approved deployments, publish tokens outside environments).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "envwarden": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "github",
+    "github-actions",
+    "supply-chain-security",
+    "devsecops",
+    "ci-security",
+    "environments",
+    "sarif"
+  ],
+  "dependencies": {
+    "@octokit/plugin-retry": "^8.1.1",
+    "@octokit/plugin-throttling": "^11.0.5",
+    "@octokit/rest": "^22.0.1",
+    "commander": "^15.1.0",
+    "picocolors": "^1.1.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
