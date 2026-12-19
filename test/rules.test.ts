@@ -47,7 +47,7 @@ describe("isPublishSecret", () => {
     "flags %s",
     (n) => expect(isPublishSecret(n)).toBe(true),
   );
-  it.each(["GITHUB_TOKEN", "CODECOV_TOKEN", "SLACK_WEBHOOK", "APP_ID", "SENTRY_DSN", "PATH_PREFIX"])("ignores %s", (n) =>
+  it.each(["GITHUB_TOKEN", "CODECOV_TOKEN", "SLACK_WEBHOOK", "APP_ID", "SENTRY_DSN", "PATH_PREFIX", "DOCKERHUB_TOKEN_RO", "CLOUDFLARE_ZONE_ID", "NETLIFY_DOCS_BUILD_HOOK", "AWS_REGION", "DOCKER_USERNAME"])("ignores %s", (n) =>
     expect(isPublishSecret(n)).toBe(false),
   );
 });
@@ -70,6 +70,14 @@ describe("EW001 env-any-branch-can-deploy", () => {
   });
   it("is silent when the environment has no secrets", () => {
     expect(runRules(org([repo({ environments: [env({ branchPolicy: null, secrets: [] })] })]), ["EW001"])).toEqual([]);
+  });
+  it("ignores auto-created environments when secrets are unknown", () => {
+    for (const name of ["copilot", "github-pages", "Preview", "Preview – docs"]) {
+      expect(runRules(org([repo({ environments: [env({ name, branchPolicy: null, secrets: null })] })]), ["EW001"])).toEqual([]);
+    }
+  });
+  it("still reports an auto-created environment that holds secrets", () => {
+    expect(runRules(org([repo({ environments: [env({ name: "copilot", branchPolicy: null })] })]), ["EW001"])).toHaveLength(1);
   });
   it("skips archived repos", () => {
     expect(runRules(org([repo({ archived: true, environments: [env({ branchPolicy: null })] })]), ["EW001"])).toEqual([]);
@@ -117,6 +125,9 @@ describe("EW007 release-tags-unprotected", () => {
   });
   it("ignores repos that do not publish", () => {
     expect(ids(org([repo({ tagRulesetActive: false })]))).not.toContain("EW007");
+  });
+  it("does not count an auto-created environment as publishing", () => {
+    expect(ids(org([repo({ tagRulesetActive: false, environments: [env({ name: "copilot", secrets: [] })] })]))).not.toContain("EW007");
   });
   it("counts a tag-triggered workflow as publishing", () => {
     const wf = { path: ".github/workflows/r.yml", content: "on:\n  push:\n    tags: ['v*']\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps: []\n" };

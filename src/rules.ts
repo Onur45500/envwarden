@@ -1,4 +1,4 @@
-import { isPublishSecret } from "./secrets.js";
+import { isAutoEnvironment, isPublishSecret } from "./secrets.js";
 import type { EnvSnapshot, Finding, OrgSnapshot, RepoSnapshot, Rule, Severity } from "./types.js";
 import { parseWorkflow } from "./workflows.js";
 
@@ -21,7 +21,7 @@ function allSecretNames(repo: RepoSnapshot): string[] | null {
 
 /** Does the repo look like it publishes or deploys anything? */
 function repoPublishes(repo: RepoSnapshot): boolean {
-  if (repo.environments.length > 0) return true;
+  if (repo.environments.some((e) => !isAutoEnvironment(e.name))) return true;
   if ((allSecretNames(repo) ?? []).some(isPublishSecret)) return true;
   return repo.workflows.some((w) => parseWorkflow(w.content)?.releaseTriggered);
 }
@@ -43,6 +43,8 @@ export const rules: Rule[] = [
           if (env.branchPolicy !== null) continue;
           const has = envHasSecrets(env);
           if (has === false) continue;
+          // Auto-created environments (copilot, github-pages, Vercel previews) are noise unless secrets are known.
+          if (has === null && isAutoEnvironment(env.name)) continue;
           out.push(
             finding(this, {
               severity: has ? "high" : "medium",
