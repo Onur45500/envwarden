@@ -2,7 +2,7 @@ import pc from "picocolors";
 import { rules } from "./rules.js";
 import type { Finding, OrgSnapshot, Severity } from "./types.js";
 
-const VERSION = "0.1.0";
+import { VERSION } from "./version.js";
 
 const SEV_COLOR: Record<Severity, (s: string) => string> = {
   high: (s) => pc.red(pc.bold(s)),

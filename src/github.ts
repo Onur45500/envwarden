@@ -33,6 +33,8 @@ export function makeClient(token?: string): Client {
   return new MyOctokit({
     auth: token,
     userAgent: "envwarden",
+    // Missing permissions are expected and reported in the notes, so don't print each failed request.
+    log: { debug: () => {}, info: () => {}, warn: console.warn, error: () => {} },
     throttle: {
       onRateLimit: (_after: number, _opts: unknown, _o: unknown, retryCount: number) => retryCount < 2,
       onSecondaryRateLimit: (_after: number, _opts: unknown, _o: unknown, retryCount: number) => retryCount < 2,

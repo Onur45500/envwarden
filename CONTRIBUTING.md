@@ -24,4 +24,4 @@ Publish secrets are detected by name in `src/secrets.ts`. If a common secret nam
 
 ## Releases
 
-Bump `version` in `package.json` and `src/report.ts`, update `CHANGELOG.md`, then push a `vX.Y.Z` tag. The Release workflow publishes to npm.
+Bump `version` in `package.json` (the CLI and reports read it from there), update `CHANGELOG.md`, then push a `vX.Y.Z` tag. The Release workflow publishes `@obluness/envwarden` to npm.

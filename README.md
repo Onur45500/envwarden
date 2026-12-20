@@ -34,9 +34,25 @@ npm install -g @obluness/envwarden
 envwarden scan <org | user | owner/repo>
 ```
 
-The package is scoped because the unscoped `envwarden` name on npm belongs to an unrelated project.
+The npm package is `@obluness/envwarden` (the unscoped `envwarden` name belongs to an unrelated project). The command it installs is `envwarden`.
 
 Or from source: `npm ci && npm run build && node dist/cli.js scan <target>`.
+
+## Quick start
+
+```bash
+# bash
+export GITHUB_TOKEN=<read-only token>          # see "Token" below
+npx @obluness/envwarden scan my-org --sarif envwarden.sarif --fix fix.sh
+```
+
+```powershell
+# PowerShell
+$env:GITHUB_TOKEN = "<read-only token>"
+npx @obluness/envwarden scan my-org --sarif envwarden.sarif --fix fix.sh
+```
+
+You get a table of findings in the terminal, a SARIF file for code scanning and a remediation script to review. Scan one repo with `owner/repo`, or try it on a public repo without a token: `npx @obluness/envwarden scan octocat/Hello-World`.
 
 ## Token
 
@@ -98,11 +114,18 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: Onur45500/envwarden@main
+      - uses: Onur45500/envwarden@main   # pin to a full commit SHA in production
         with:
           token: ${{ secrets.ENVWARDEN_TOKEN }}   # read-only PAT; the default token can't see secrets or settings
           fail-on: high
 ```
+
+| Input | Default | Description |
+|---|---|---|
+| `target` | the current repository | Org, user or `owner/repo` to scan. |
+| `token` | `github.token` | Token used to read settings. The default token can't see secrets or most settings, so pass a read-only PAT. |
+| `fail-on` | `high` | Fail the job at or above this severity (`high`, `medium`, `low`, `none`). |
+| `upload-sarif` | `true` | Upload results to code scanning. |
 
 Findings appear in the repository's **Security > Code scanning** tab. Settings findings have no file, so they point at `.github`; the repo and environment are in the message.
 

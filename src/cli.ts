@@ -5,13 +5,14 @@ import { fixScript } from "./fix.js";
 import { collect, resolveToken } from "./github.js";
 import { toJson, toSarif, toTable } from "./report.js";
 import { rules, runRules } from "./rules.js";
+import { VERSION } from "./version.js";
 
 const program = new Command();
 
 program
   .name("envwarden")
   .description("Audit a GitHub org, user or repo for deployment-environment and secret-placement misconfigurations.")
-  .version("0.1.0");
+  .version(VERSION);
 
 program
   .command("scan")
@@ -27,7 +28,7 @@ program
   .option("--fail-on <severity>", "exit 1 if any finding is at or above: high | medium | low | none", "high")
   .action(async (target: string, opts) => {
     const token = resolveToken();
-    const progress = opts.format === "table" && !opts.output ? (m: string) => process.stderr.write(`\r${m}`.padEnd(80)) : undefined;
+    const progress = opts.format === "table" && !opts.output && process.stderr.isTTY ? (m: string) => process.stderr.write(`\r${m}`.padEnd(80)) : undefined;
     const org = await collect(target, {
       token,
       includeArchived: opts.includeArchived,

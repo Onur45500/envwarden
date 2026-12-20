@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 — 2026-12-19
+## 0.1.0 — 2026-12-20
 
-First release.
+First release, published on npm as `@obluness/envwarden`.
 
 - `envwarden scan <org | user | owner/repo>` reading environments, reviewers, branch policies, secrets (names only), org secrets, tag rulesets, default workflow permissions and default-branch workflows.
 - Rules EW001–EW009.
