@@ -1,6 +1,6 @@
 # envwarden
 
-[![CI](https://github.com/Onur45500/envwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/Onur45500/envwarden/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@onur45500/envwarden)](https://www.npmjs.com/package/@onur45500/envwarden) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/Onur45500/envwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/Onur45500/envwarden/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@obluness/envwarden)](https://www.npmjs.com/package/@obluness/envwarden) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Check a GitHub org for the deployment settings that let one compromised account or workflow publish a package: environments any branch can deploy to, deployments people can approve themselves, and publish tokens stored where every workflow can read them.
 
@@ -9,7 +9,7 @@ Static workflow linters such as [zizmor](https://github.com/zizmorcore/zizmor) r
 Inspired by the December 2026 Redis CI compromise.
 
 ```
-$ npx @onur45500/envwarden scan acme
+$ npx @obluness/envwarden scan acme
 envwarden 0.1.0 — acme: 42 repo(s), 17 environment(s)
 
 HIGH   EW001 acme/sdk  env:release
@@ -27,10 +27,10 @@ HIGH   EW005 acme/cli
 Requires Node 20+.
 
 ```bash
-npx @onur45500/envwarden scan <org | user | owner/repo>
+npx @obluness/envwarden scan <org | user | owner/repo>
 
 # or install the `envwarden` command globally
-npm install -g @onur45500/envwarden
+npm install -g @obluness/envwarden
 envwarden scan <org | user | owner/repo>
 ```
 

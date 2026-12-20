@@ -1,5 +1,5 @@
 {
-  "name": "@onur45500/envwarden",
+  "name": "@obluness/envwarden",
   "version": "0.1.0",
   "description": "Audit a GitHub org for deployment-environment and secret-placement misconfigurations (unrestricted environments, self-approved deployments, publish tokens outside environments).",
   "license": "MIT",
