@@ -1,4 +1,4 @@
-# envwarden
+# ![envwarden — Audit GitHub deployment settings](docs/images/envwarden.webp)
 
 [![CI](https://github.com/Onur45500/envwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/Onur45500/envwarden/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@obluness/envwarden)](https://www.npmjs.com/package/@obluness/envwarden) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -7,6 +7,17 @@ Check a GitHub org for the deployment settings that let one compromised account 
 Static workflow linters such as [zizmor](https://github.com/zizmorcore/zizmor) read your YAML. envwarden reads the **settings** they can't see: environments, their branch rules and reviewers, where each secret lives, tag rulesets and the default token permission. Use both.
 
 Inspired by the December 2026 Redis CI compromise.
+
+## Example scan
+
+This repository's [release workflow](.github/workflows/release.yml) runs when someone pushes a `v*` tag. On December 20, 2026, envwarden found no active tag ruleset (**EW007**, medium). The scan ran without a token, so it couldn't check secret names or Actions permissions.
+
+![Terminal output from scanning Onur45500/envwarden without a token. One medium finding, EW007, recommends restricting who can create, move or delete release tags.](docs/images/envwarden-scan.png)
+
+<details>
+<summary>See sample output for an unrestricted environment and a misplaced publish token</summary>
+
+The following example uses a fictional organization called `acme`.
 
 ```
 $ npx @obluness/envwarden scan acme
@@ -20,7 +31,7 @@ HIGH   EW005 acme/cli
        fix: Move NPM_TOKEN into a protected environment (e.g. "release") ...
 ```
 
-(Example output; `acme` is not a real scan.)
+</details>
 
 ## Install
 
@@ -81,6 +92,13 @@ Anything the token can't read is reported as unknown, not as safe, and listed in
 | EW009 | high | A workflow job on the default branch uses a publish/deploy secret without an `environment:`. |
 
 `envwarden rules` prints this list. Publish secrets are recognised by name (`src/secrets.ts`), because secret values can't be read.
+
+<details>
+<summary>View the nine rules in the terminal</summary>
+
+![The rules command lists EW001 through EW009 with each rule's severity, name and description.](docs/images/envwarden-rules.png)
+
+</details>
 
 ## Options
 
